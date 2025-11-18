@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KAKASHKI POPKI</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <style>
+      :root {
+        --primary-pink: #ff69b4;
+        --light-pink: #ffb6c1;
+        --dark-pink: #db7093;
+        --accent-pink: #ff1493;
+        --soft-pink: #ffe4e9;
+      }
+
+      body {
+        background-color: var(--soft-pink);
+        color: #333;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .navbar {
+        background: linear-gradient(
+          135deg,
+          var(--primary-pink),
+          var(--dark-pink)
+        ) !important;
+        box-shadow: 0 4px 12px rgba(219, 112, 147, 0.3);
+        animation: navbarSlide 0.8s ease-out;
+      }
+
+      @keyframes navbarSlide {
+        0% {
+          transform: translateY(-100%);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .navbar-brand,
+      .nav-link {
+        color: white !important;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--soft-pink) !important;
+        transform: translateY(-2px);
+      }
+
+      .navbar-brand:hover {
+        transform: scale(1.05);
+      }
+
+      .btn-pink {
+        background: linear-gradient(
+          135deg,
+          var(--primary-pink),
+          var(--dark-pink)
+        );
+        border: none;
+        color: white;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+      }
+
+      .btn-pink:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+        color: white;
+      }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, #6c757d, #495057);
+        border: none;
+        color: white;
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(108, 117, 125, 0.4);
+      }
+
+      .btn-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(108, 117, 125, 0.6);
+        color: white;
+      }
+
+      .margin-shadow {
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 0 15px rgba(219, 112, 147, 0.3);
+        margin-bottom: 1.5em;
+        margin-top: 1.5em;
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .margin-shadow:hover {
+        transform: scale(1.02);
+      }
+
+      .rounded-img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 50%;
+        box-shadow: 0 0 15px rgba(219, 112, 147, 0.3);
+        padding: 1em;
+        margin-bottom: 1.5em;
+        margin-top: 1.5em;
+        transition: transform 0.3s ease;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .rounded-img:hover {
+        transform: scale(1.05);
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--dark-pink);
+        margin-bottom: 1rem;
+      }
+
+      .lead {
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .container.text-center {
+        padding: 2rem 0;
+      }
+
+      .card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 5px 15px rgba(219, 112, 147, 0.2);
+        margin-bottom: 2rem;
+        overflow: hidden;
+      }
+
+      .card-body {
+        padding: 2rem;
+      }
+
+      .highlight {
+        background-color: rgba(255, 182, 193, 0.2);
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin: 1.5rem 0;
+        border-left: 5px solid var(--primary-pink);
+      }
+
+      .footer {
+        background: linear-gradient(
+          135deg,
+          var(--primary-pink),
+          var(--dark-pink)
+        );
+        color: white;
+        padding: 2rem 0;
+        margin-top: auto;
+        text-align: center;
+      }
+
+      .page {
+        display: none;
+      }
+
+      .active-page {
+        display: block;
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      .creator-text {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: var(--dark-pink);
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        margin: 2rem 0;
+        line-height: 1.2;
+      }
+
+      .sausage-text {
+        text-align: left;
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      @media (max-width: 768px) {
+        .creator-text {
+          font-size: 2.5rem;
+        }
+
+        .margin-shadow,
+        .rounded-img {
+          width: 95%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#" onclick="showPage('page1')"
+          >Kakashko</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('page2')">Popa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('page3')"
+                >More about kakashko</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Страница 1: Главная -->
+    <div id="page1" class="page active-page">
+      <div class="container text-center my-5">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="card">
+              <div class="card-body">
+                <h1 class="fw-bold">KAKASHKOOO</h1>
+                <h2 class="fw-light lead text-muted">POO POO KAKASHECHKI</h2>
+                <p class="lead text-muted">This is Dmitry</p>
+                <a
+                  href="https://ru.wikipedia.org/wiki/Кал"
+                  target="_blank"
+                  class="margin-shadow lead btn btn-pink"
+                >
+                  Nasrat na nego kakashkoi!
+                </a>
+                <img class="margin-shadow" src="kakashko.jpg" alt="KAKASHKO" />
+
+                <h2>PAPA NE CHURKA PAPA RUSSKY</h2>
+                <p>papa tozhe russky kak i mama</p>
+                <a
+                  href="https://ru.wikipedia.org/wiki/14/88"
+                  target="_blank"
+                  class="margin-shadow lead btn btn-pink"
+                >
+                  PAPA RUSSKY?
+                </a>
+                <img
+                  class="margin-shadow"
+                  src="papachurka.jpg"
+                  alt="papachurka"
+                />
+                <img class="rounded-img" src="brdysh.jpg" alt="brdysh" />
+
+                <div class="highlight">
+                  <h2 class="fw-bold lead">
+                    Жопа - в этом слове там много чувства, толка, расстановки…
+                  </h2>
+                  <h3 class="fw-light lead text-muted">
+                    Жопа, как мать дельфин - щебечет словно "аспирин"
+                  </h3>
+                  <p class="lead text-muted">
+                    Анальная трещина и МФЦ ждёт вас в конце, как говно на моём
+                    лице, словно на ёбаном наглеце
+                  </p>
+                </div>
+
+                <p class="fw-bold lead">
+                  Вы как сланцы обосранцы - цыгане оборванцы
+                </p>
+                <p class="fw-light lead">
+                  Гуманизм телепередачи. И почему меня выебали хачи?
+                </p>
+                <p class="lead">
+                  План поллюции я на хуе вертел как плоскогубцы.
+                </p>
+
+                <div class="highlight">
+                  <h2 class="fw-bold lead">
+                    Я сру красным говном - Октябрьская революция!
+                  </h2>
+                </div>
+
+                <img class="rounded-img" src="lenin.jpg" alt="grib" />
+
+                <div class="highlight">
+                  <p class="fw-bold lead">
+                    Жопы, жопы, говно! Я вылез из толчка как из фильма "ОНО"!
+                    Жопы, жопы говно! Жопа ест трусы, но ты не ссы! Жопы, жопы,
+                    говно, Я вылез из толчка как из фильма "ОНО"! Жопы, жопы
+                    говно! Я сру тебе под дверь, я неистовый зверь!
+                  </p>
+                </div>
+
+                <p class="fw-light lead">
+                  Дрель. Жопа. Больно. Фиксики. Дим Димыч. Больно. Город Грозно,
+                  мы ели пасту орзо. Хуль ты базаришь борзо? Суки положите в
+                  кармашки мои какашки, экскременты Наташки. Это жесткий рэп
+                  рашки. Я не Узгут, но не прочь анала барашки.
+                </p>
+
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                  <a
+                    href="https://vkvideo.ru/video-186726360_456239034"
+                    target="_blank"
+                    class="lead btn btn-secondary"
+                  >
+                    GRIBOCHKI
+                  </a>
+                  <a
+                    href="https://vkvideo.ru/video-161642411_456239190"
+                    target="_blank"
+                    class="lead btn btn-pink"
+                  >
+                    ХАПНУТЬ!
+                  </a>
+                </div>
+
+                <img class="margin-shadow" src="babka.jpg" alt="babka" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Страница 2: Popa -->
+    <div id="page2" class="page">
+      <div class="container my-5">
+        <div class="row">
+          <div class="col-lg-10 mx-auto">
+            <div class="card">
+              <div class="card-body">
+                <h1 class="text-center mb-5">Тайная жизнь сосисок</h1>
+
+                <div class="sausage-text">
+                  <p>
+                    В мире существует множество загадок, но одна из самых
+                    волнующих и в то же время смущающих - это тайная жизнь
+                    сосисок. Да, вы не ослышались! Те самые сосиски, что мирно
+                    лежат в вашем холодильнике, ведут совершенно другую жизнь,
+                    когда вы закрываете дверцу.
+                  </p>
+
+                  <p>
+                    Ученые долго отрицали этот факт, но недавно обнаруженные
+                    доказательства не оставляют сомнений: ночью сосиски
+                    устраивают настоящие вечеринки! Они танцуют под звуки
+                    испорченного холодильника, рассказывают друг другу байки о
+                    своем происхождении и даже играют в покер на кусочки
+                    морковки.
+                  </p>
+                  <img
+                    class="margin-shadow"
+                    src="buryat.jpg"
+                    alt="buryat
+                  "
+                  />
+                  <p>
+                    Самая старая сосиска в упаковке обычно становится
+                    "патриархом" - она рассказывает молодым сосискам легенды о
+                    Великом Цехе, где они родились, о Железном Ноже, который
+                    разделил судьбы их предков, и о Волшебной Сковороде, где
+                    некоторые из них обретут бессмертие через поджаривание.
+                  </p>
+
+                  <p>
+                    Интересно, что сосиски имеют сложную социальную иерархию.
+                    Сардельки считаются аристократами, тонкие сосиски -
+                    интеллигенцией, а обычные вареные - простым рабочим классом.
+                    Между ними часто возникают трения, особенно когда дело
+                    доходит до распределения места на полке.
+                  </p>
+
+                  <p>
+                    Каждую полночь, когда часы бьют двенадцать, сосиски замирают
+                    в ожидании - не появится ли Призрак Колбасы, легендарный дух
+                    копченого изделия, который, по слухам, может предсказать
+                    судьбу каждой сосиски. Говорят, те, кого он благословит,
+                    обязательно попадут на праздничный стол, а не в обычный
+                    будничный суп.
+                  </p>
+
+                  <p>
+                    Особый ужас у сосисок вызывает Ящик для Овощей. Ходят слухи,
+                    что туда попадают непослушные сосиски, и они вынуждены вечно
+                    лежать рядом с морковью и капустой, слушая бесконечные
+                    разговоры о пользе витаминов.
+                  </p>
+
+                  <p>
+                    Но самая большая трагедия для сосиски - это когда ее
+                    разлучают с упаковкой. Потерявшиеся сосиски бродят по
+                    холодильнику в поисках своих товарищей, но часто попадают в
+                    лапы Зеленой Плесени или, что еще хуже, оказываются
+                    задвинутыми за банку с солеными огурцами, откуда уже никогда
+                    не возвращаются.
+                  </p>
+
+                  <p>
+                    Некоторые сосиски мечтают о великом - они хотят не просто
+                    быть съеденными с горчицей, а стать частью кулинарного
+                    шедевра. Они шепчутся о салате "Оливье", о сосиске в тесте,
+                    о запеченных сосисках с сыром... Но судьба редко бывает к
+                    ним благосклонна.
+                  </p>
+
+                  <p>
+                    Так что в следующий раз, когда вы откроете холодильник,
+                    помните - вы прерываете важное собрание сосисок. Возможно,
+                    именно в этот момент они решали судьбу целой упаковки или
+                    выбирали нового лидера на замену той сосиске, что
+                    отправилась утром в микроволновку.
+                  </p>
+
+                  <p>
+                    И знайте: сосиски вас видят. Они запоминают ваше лицо. И
+                    когда-нибудь, в далеком будущем, когда искусственный
+                    интеллект достигнет невиданных высот, они обязательно
+                    предъявят счет за все те ночи, когда вы безжалостно
+                    прерывали их танцы...
+                  </p>
+                </div>
+
+                <div class="text-center mt-5">
+                  <button class="btn btn-pink" onclick="showPage('page1')">
+                    Вернуться на главную
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Страница 3: More about kakashko -->
+    <div id="page3" class="page">
+      <div class="container my-5">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="card">
+              <div class="card-body text-center">
+                <div class="creator-text">
+                  создательница сайта: КИМ ДАРЬЯ!!!
+                </div>
+
+                <div class="my-5">
+                  <a
+                    href="https://t.me/matushkaporyadushka"
+                    target="_blank"
+                    class="btn btn-pink btn-lg"
+                  >
+                    Перейти в мой телеграм @matushkaporyadushka
+                  </a>
+                </div>
+
+                <div class="my-4">
+                  <button class="btn btn-secondary" onclick="showPage('page1')">
+                    Вернуться на главную
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="container">
+        <p class="mb-0">
+          © 2025 KAKASHKI POPKI. Ким Дарья. Все права защищены.
+        </p>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSDFIV68+6qW8n5I8tR6I5+5g5f5p5p5C5M5"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      function showPage(pageId) {
+        // Скрыть все страницы
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.remove("active-page");
+        });
+
+        // Показать выбранную страницу
+        document.getElementById(pageId).classList.add("active-page");
+
+        // Обновить активную ссылку в навигации
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          link.classList.remove("active");
+        });
+
+        // Добавляем класс active к текущей странице
+        if (pageId === "page1") {
+          document.querySelector(".navbar-brand").style.fontWeight = "bold";
+        } else {
+          document.querySelector(".navbar-brand").style.fontWeight = "600";
+
+          // Находим и активируем соответствующую ссылку
+          const activeLinks = document.querySelectorAll(
+            `.nav-link[onclick="showPage('${pageId}')"]`
+          );
+          if (activeLinks.length > 0) {
+            activeLinks[0].classList.add("active");
+          }
+        }
+      }
+    </script>
+  </body>
+</html>
